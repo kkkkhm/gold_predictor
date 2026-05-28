@@ -1,0 +1,7 @@
+# First version uses Python standard library for the core pipeline.
+# Optional packages for future enhancement:
+# yfinance>=0.2.40
+# pandas>=2.2.0
+# numpy>=1.26.0
+# feedparser>=6.0.11
+# openai>=1.0.0

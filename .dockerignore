@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.git/
+.github/
+.env
+gold_predictor/data/*.log
+gold_predictor/data/latest_*.json
+gold_predictor/data/latest_*.md
+

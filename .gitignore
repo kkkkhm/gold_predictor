@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Runtime output
+gold_predictor/data/*.log
+gold_predictor/data/latest_*.json
+gold_predictor/data/latest_*.md
+
+# Local environment
+.env
+.DS_Store
+Thumbs.db
+

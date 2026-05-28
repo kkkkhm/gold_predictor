@@ -1,0 +1,1 @@
+"""Gold trend predictor package."""

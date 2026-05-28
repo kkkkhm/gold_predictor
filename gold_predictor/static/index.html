@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黄金未来两周涨跌趋势预测系统</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Gold One-Week Trend Lab</p>
+        <h1>黄金未来两周涨跌趋势预测系统</h1>
+      </div>
+      <button id="refreshButton" type="button">刷新预测</button>
+    </section>
+
+    <section class="summary-grid" aria-live="polite">
+      <article class="metric-card verdict">
+        <span>未来两周预测</span>
+        <strong id="trend">加载中</strong>
+        <small id="score">综合评分 --</small>
+      </article>
+      <article class="metric-card">
+        <span>实时黄金价格</span>
+        <strong id="goldPrice">--</strong>
+        <small id="goldChange">美元/盎司，5 日变动 --</small>
+      </article>
+      <article class="metric-card">
+        <span>人民币金价</span>
+        <strong id="goldCny">--</strong>
+        <small id="usdCny">USD/CNY --</small>
+      </article>
+      <article class="metric-card">
+        <span>置信度</span>
+        <strong id="confidence">--</strong>
+        <small id="nextRefresh">每 5 分钟更新</small>
+      </article>
+      <article class="metric-card">
+        <span>生成时间</span>
+        <strong id="generatedAt">--</strong>
+        <small id="dataMode">正在获取数据</small>
+      </article>
+    </section>
+
+    <section class="chart-section">
+      <div class="section-title">
+        <h2>历史金价与未来两周预测曲线</h2>
+        <p>历史区间可切换；实时为 1 分钟步长，其余区间为 1 天步长。</p>
+      </div>
+      <div class="chart-toolbar">
+        <div class="unit-tabs" role="tablist" aria-label="金价单位">
+          <button class="unit-tab active" type="button" data-unit="domestic">国内金价</button>
+          <button class="unit-tab" type="button" data-unit="international">国际金价</button>
+        </div>
+        <div class="fx-pill">
+          <span>实时汇率</span>
+          <strong id="chartFx">USD/CNY --</strong>
+        </div>
+      </div>
+      <div class="range-tabs" role="tablist" aria-label="历史金价区间">
+        <button class="range-tab active" type="button" data-range="realtime">实时</button>
+        <button class="range-tab" type="button" data-range="month">近1月</button>
+        <button class="range-tab" type="button" data-range="sixty_day">近60天</button>
+        <button class="range-tab" type="button" data-range="three_month">近3月</button>
+        <button class="range-tab" type="button" data-range="half_year">近半年</button>
+        <button class="range-tab" type="button" data-range="year">近1年</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="priceChart" width="1100" height="420"></canvas>
+      </div>
+      <div class="confidence-panel">
+        <div class="section-title compact-title">
+          <h2>未来两周每日预测置信度与金价</h2>
+          <p>左轴为置信度，右轴为对应日期的金价预测值。</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="confidenceChart" width="1100" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="factor-grid">
+      <article>
+        <h2>技术面</h2>
+        <p id="technicalSummary">--</p>
+        <dl>
+          <div><dt>MA20</dt><dd id="maShort">--</dd></div>
+          <div><dt>MA60</dt><dd id="maLong">--</dd></div>
+          <div><dt>RSI</dt><dd id="rsi">--</dd></div>
+          <div><dt>MACD</dt><dd id="macd">--</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h2>宏观面</h2>
+        <p id="macroSummary">美元、美债收益率、通胀和原油共同影响黄金机会成本与避险属性。</p>
+        <dl>
+          <div><dt>美元指数</dt><dd id="dollarIndex">--</dd></div>
+          <div><dt>10Y 美债</dt><dd id="treasury">--</dd></div>
+          <div><dt>原油</dt><dd id="oil">--</dd></div>
+          <div><dt>CPI 同比</dt><dd id="cpi">--</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h2>新闻面</h2>
+        <p id="sentimentLabel">--</p>
+        <dl>
+          <div><dt>情绪评分</dt><dd id="sentimentScore">--</dd></div>
+          <div><dt>避险因子</dt><dd id="safeHaven">--</dd></div>
+          <div><dt>利多 / 利空 / 中性</dt><dd id="newsCounts">--</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h2>模型因子</h2>
+        <p>多因子综合评分，数值越高越偏多，越低越偏空。</p>
+        <dl id="factorScores"></dl>
+      </article>
+    </section>
+
+    <section class="lists">
+      <article>
+        <h2>主要支撑理由</h2>
+        <ul id="reasons"></ul>
+      </article>
+      <article>
+        <h2>主要风险因素</h2>
+        <ul id="risks"></ul>
+      </article>
+    </section>
+
+    <section class="news-section">
+      <h2>代表性新闻</h2>
+      <div id="newsList" class="news-list"></div>
+    </section>
+  </main>
+  <div id="chartTooltip" class="chart-tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

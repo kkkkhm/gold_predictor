@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: gold-predictor
+    env: docker
+    plan: free
+    healthCheckPath: /health
+
