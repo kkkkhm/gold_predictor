@@ -151,6 +151,17 @@ button:disabled {
   margin-bottom: 16px;
 }
 
+.disclaimer-banner {
+  border: 1px solid #e2d2b3;
+  border-radius: 8px;
+  background: #fff9ec;
+  color: #6f5520;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: -2px 0 16px;
+  padding: 12px 16px;
+}
+
 .metric-card,
 .chart-section,
 .factor-grid article,
